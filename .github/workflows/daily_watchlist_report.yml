@@ -32,7 +32,7 @@ jobs:
 
       - name: Install Playwright
         run: |
-          playwright install chromium
+          playwright install --with-deps chromium
 
       ##################################################
       # PROCESS EMAIL COMMANDS
@@ -83,4 +83,4 @@ jobs:
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
-          python watchlist_main.py
+          xvfb-run -a python watchlist_main.py

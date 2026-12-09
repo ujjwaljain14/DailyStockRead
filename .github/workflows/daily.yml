@@ -36,7 +36,7 @@ jobs:
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           PYTHONUNBUFFERED: "1"
-        run: python -u main.py
+        run: xvfb-run -a python -u main.py
 
       - name: Commit updated state
         run: |
